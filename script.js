@@ -871,3 +871,87 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+// ==========================================================================
+// EFEITO ESPECIAL DE NATAL — NEVE CAINDO
+// ==========================================================================
+(function () {
+    const canvas = document.getElementById('christmasSnowCanvas');
+    if (!canvas) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reducedMotion.matches) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+    let animId = null;
+
+    function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const targetCount = width < 768 ? 18 : 36;
+        if (flakes.length === 0) {
+            for (let i = 0; i < targetCount; i++) {
+                flakes.push(createFlake(true));
+            }
+        } else if (flakes.length > targetCount) {
+            flakes.length = targetCount;
+        } else {
+            while (flakes.length < targetCount) {
+                flakes.push(createFlake(true));
+            }
+        }
+    }
+
+    function createFlake(randomY) {
+        return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : -10,
+            r: 1.2 + Math.random() * 2.2,
+            speedY: 0.4 + Math.random() * 0.9,
+            speedX: (Math.random() - 0.5) * 0.4,
+            opacity: 0.25 + Math.random() * 0.45,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: 0.008 + Math.random() * 0.012
+        };
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.sway += f.swaySpeed;
+            f.x += f.speedX + Math.sin(f.sway) * 0.25;
+            f.y += f.speedY;
+
+            if (f.y > height + 8) {
+                flakes[i] = createFlake(false);
+                continue;
+            }
+            if (f.x > width + 8) f.x = -8;
+            else if (f.x < -8) f.x = width + 8;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+            ctx.fill();
+        }
+        animId = requestAnimationFrame(draw);
+    }
+
+    resize();
+    draw();
+    window.addEventListener('resize', resize, { passive: true });
+    reducedMotion.addEventListener('change', (e) => {
+        if (e.matches && animId) {
+            cancelAnimationFrame(animId);
+            ctx.clearRect(0, 0, width, height);
+        } else if (!e.matches) {
+            draw();
+        }
+    });
+})();
