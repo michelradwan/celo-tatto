@@ -2369,6 +2369,7 @@ body.booking-popup-locked {
 .booking-popup-grid {
     display: grid;
     grid-template-columns: 44% 56%;
+    height: 100%;
     max-height: min(90vh, 90dvh, 740px);
 }
 
@@ -2401,9 +2402,12 @@ body.booking-popup-locked {
     padding: 1.85rem;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 1rem;
+    min-height: 0;
+    max-height: min(90vh, 90dvh, 740px);
     overflow-y: auto;
+    overscroll-behavior: contain;
 }
 
 .booking-popup-header {
