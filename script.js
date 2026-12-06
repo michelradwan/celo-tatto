@@ -934,7 +934,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================================================
-// EFEITO ESPECIAL DE NATAL — NEVE CAINDO
+// EFEITO ESPECIAL DE NATAL — FLOCOS CRISTALINOS (OFFSCREEN SPRITES + DELTA-TIME)
 // ==========================================================================
 (function () {
     const canvas = document.getElementById('christmasSnowCanvas');
@@ -943,18 +943,99 @@ document.addEventListener('DOMContentLoaded', () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (reducedMotion.matches) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
+    const DPR = Math.min(window.devicePixelRatio || 1, 2);
     let width = 0;
     let height = 0;
     let flakes = [];
     let animId = null;
+    let lastTime = 0;
+
+    // Pre-render 3 crisp crystalline snowflake sprites on offscreen canvases
+    function createSnowflakeSprite(variant) {
+        const size = 64;
+        const off = document.createElement('canvas');
+        off.width = size * DPR;
+        off.height = size * DPR;
+        const octx = off.getContext('2d');
+        octx.scale(DPR, DPR);
+
+        const cx = size / 2;
+        const cy = size / 2;
+        const radius = 22;
+
+        octx.translate(cx, cy);
+        octx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+        octx.lineCap = 'round';
+        octx.lineJoin = 'round';
+        octx.shadowColor = 'rgba(255, 255, 255, 0.35)';
+        octx.shadowBlur = 4;
+
+        for (let i = 0; i < 6; i++) {
+            octx.save();
+            octx.rotate((i * Math.PI) / 3);
+
+            // Main crystal stem
+            octx.lineWidth = variant === 0 ? 1.5 : 1.8;
+            octx.beginPath();
+            octx.moveTo(0, 0);
+            octx.lineTo(0, -radius);
+            octx.stroke();
+
+            // Outer chevron branches
+            octx.lineWidth = 1.25;
+            octx.beginPath();
+            octx.moveTo(-4.8, -radius * 0.62);
+            octx.lineTo(0, -radius * 0.78);
+            octx.lineTo(4.8, -radius * 0.62);
+            octx.stroke();
+
+            // Inner delicate branches
+            if (variant !== 2) {
+                octx.lineWidth = 1.1;
+                octx.beginPath();
+                octx.moveTo(-3.2, -radius * 0.34);
+                octx.lineTo(0, -radius * 0.46);
+                octx.lineTo(3.2, -radius * 0.34);
+                octx.stroke();
+            }
+
+            // Tip crystal accent
+            if (variant === 1) {
+                octx.beginPath();
+                octx.arc(0, -radius, 1.3, 0, Math.PI * 2);
+                octx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                octx.fill();
+            }
+
+            octx.restore();
+        }
+
+        // Subtle center hex core
+        octx.beginPath();
+        octx.arc(0, 0, 1.8, 0, Math.PI * 2);
+        octx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+        octx.fill();
+
+        return off;
+    }
+
+    const sprites = [
+        createSnowflakeSprite(0),
+        createSnowflakeSprite(1),
+        createSnowflakeSprite(2)
+    ];
 
     function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-        const targetCount = width < 768 ? 18 : 36;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * DPR);
+        canvas.height = Math.floor(height * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+        const targetCount = width < 768 ? 16 : 30;
         if (flakes.length === 0) {
             for (let i = 0; i < targetCount; i++) {
                 flakes.push(createFlake(true));
@@ -969,59 +1050,80 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function createFlake(randomY) {
+        const depth = Math.random(); // 0 = far, 1 = near
+        const size = 9 + depth * 11; // 9px to 20px crisp crystals
         return {
+            sprite: sprites[Math.floor(Math.random() * sprites.length)],
             x: Math.random() * width,
-            y: randomY ? Math.random() * height : -10,
-            r: 1.2 + Math.random() * 2.2,
-            speedY: 0.4 + Math.random() * 0.9,
-            speedX: (Math.random() - 0.5) * 0.4,
-            opacity: 0.25 + Math.random() * 0.45,
+            y: randomY ? Math.random() * height : -size - 10,
+            size,
+            speedY: 22 + depth * 34, // px/sec (smooth & consistent across 60-240Hz)
+            speedX: (Math.random() - 0.5) * 12,
+            opacity: 0.24 + depth * 0.42,
             sway: Math.random() * Math.PI * 2,
-            swaySpeed: 0.008 + Math.random() * 0.012
+            swaySpeed: 0.8 + Math.random() * 0.9,
+            swayAmp: 8 + depth * 10,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.45
         };
     }
 
-    function draw() {
+    function draw(now) {
         if (document.hidden) {
             animId = null;
+            lastTime = 0;
             return;
         }
+
+        if (!lastTime) lastTime = now;
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
         ctx.clearRect(0, 0, width, height);
+
         for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
-            f.sway += f.swaySpeed;
-            f.x += f.speedX + Math.sin(f.sway) * 0.25;
-            f.y += f.speedY;
+            f.sway += f.swaySpeed * dt;
+            f.x += (f.speedX + Math.sin(f.sway) * f.swayAmp) * dt;
+            f.y += f.speedY * dt;
+            f.angle += f.spin * dt;
 
-            if (f.y > height + 8) {
+            if (f.y > height + f.size) {
                 flakes[i] = createFlake(false);
                 continue;
             }
-            if (f.x > width + 8) f.x = -8;
-            else if (f.x < -8) f.x = width + 8;
+            if (f.x > width + f.size) f.x = -f.size;
+            else if (f.x < -f.size) f.x = width + f.size;
 
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-            ctx.fill();
+            const half = f.size * 0.5;
+            ctx.save();
+            ctx.globalAlpha = f.opacity;
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.angle);
+            ctx.drawImage(f.sprite, -half, -half, f.size, f.size);
+            ctx.restore();
         }
+
         animId = requestAnimationFrame(draw);
     }
 
     resize();
-    draw();
+    animId = requestAnimationFrame(draw);
     window.addEventListener('resize', resize, { passive: true });
     document.addEventListener('visibilitychange', () => {
         if (!document.hidden && !reducedMotion.matches && !animId) {
-            draw();
+            lastTime = 0;
+            animId = requestAnimationFrame(draw);
         }
     });
     reducedMotion.addEventListener('change', (e) => {
         if (e.matches && animId) {
             cancelAnimationFrame(animId);
+            animId = null;
             ctx.clearRect(0, 0, width, height);
-        } else if (!e.matches) {
-            draw();
+        } else if (!e.matches && !animId) {
+            lastTime = 0;
+            animId = requestAnimationFrame(draw);
         }
     });
 })();
