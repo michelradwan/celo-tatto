@@ -29,7 +29,7 @@
     <canvas id="christmasSnowCanvas" aria-hidden="true"></canvas>
 
     <!-- POP-UP ESPECIAL DE NATAL -->
-    <div class="christmas-popup-overlay" id="christmasPopup" role="dialog" aria-modal="true" aria-labelledby="christmasPopupTitle" aria-hidden="false">
+    <div class="christmas-popup-overlay hidden" id="christmasPopup" role="dialog" aria-modal="true" aria-labelledby="christmasPopupTitle" aria-hidden="true" style="display: none;">
         <div class="christmas-popup-backdrop" id="christmasPopupBackdrop"></div>
         <div class="christmas-popup-card">
             <button type="button" class="christmas-popup-close" id="christmasPillClose" aria-label="Fechar aviso de Natal">&times;</button>
@@ -39,14 +39,10 @@
             </div>
             <h2 class="christmas-popup-title" id="christmasPopupTitle">O Estúdio Entrou no Clima de Natal</h2>
             <p class="christmas-popup-desc">
-                Preparamos uma atmosfera especial com neve cristalina e detalhes natalinos enquanto você navega pelo site. Explore nossa galeria, toque nas artes para ampliar e garanta sua vaga na agenda de Dezembro.
+                Preparamos uma atmosfera especial com neve cristalina e detalhes natalinos enquanto você navega pelo site. Explore nossa galeria, toque nas artes para ampliar e aproveite a experiência.
             </p>
             <div class="christmas-popup-actions">
-                <a href="#booking" class="christmas-popup-cta" id="christmasPopupCta">
-                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
-                    <span>AGENDAR MINHA TATTOO</span>
-                </a>
-                <button type="button" class="christmas-popup-dismiss" id="christmasPopupDismiss">
+                <button type="button" class="christmas-popup-dismiss christmas-popup-dismiss-btn" id="christmasPopupDismiss">
                     CONTINUAR NAVEGANDO
                 </button>
             </div>

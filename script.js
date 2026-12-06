@@ -1156,32 +1156,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 })();
 
-// Pop-up Especial de Natal
+// Pop-up Especial de Natal (aparece após 2.5s)
 (function () {
     const popup = document.getElementById('christmasPopup');
     const closeBtn = document.getElementById('christmasPillClose');
     const dismissBtn = document.getElementById('christmasPopupDismiss');
     const backdrop = document.getElementById('christmasPopupBackdrop');
-    const ctaBtn = document.getElementById('christmasPopupCta');
     if (!popup) return;
 
-    function closeChristmasPopup(scheduleFollowup) {
+    function openChristmasPopup() {
+        popup.style.display = 'flex';
+        void popup.offsetWidth;
+        popup.classList.remove('hidden');
+        popup.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeChristmasPopup() {
         popup.classList.add('hidden');
         popup.setAttribute('aria-hidden', 'true');
-        setTimeout(() => { popup.style.display = 'none'; }, 240);
-        if (scheduleFollowup && typeof window.schedulePopupAfterChristmas === 'function') {
+        setTimeout(() => { popup.style.display = 'none'; }, 280);
+        if (typeof window.schedulePopupAfterChristmas === 'function') {
             window.schedulePopupAfterChristmas();
         }
     }
 
-    if (closeBtn) closeBtn.addEventListener('click', () => closeChristmasPopup(true));
-    if (dismissBtn) dismissBtn.addEventListener('click', () => closeChristmasPopup(true));
-    if (backdrop) backdrop.addEventListener('click', () => closeChristmasPopup(true));
-    if (ctaBtn) ctaBtn.addEventListener('click', () => closeChristmasPopup(false));
+    setTimeout(openChristmasPopup, 2500);
+
+    if (closeBtn) closeBtn.addEventListener('click', closeChristmasPopup);
+    if (dismissBtn) dismissBtn.addEventListener('click', closeChristmasPopup);
+    if (backdrop) backdrop.addEventListener('click', closeChristmasPopup);
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && popup.style.display !== 'none' && !popup.classList.contains('hidden')) {
-            closeChristmasPopup(true);
+            closeChristmasPopup();
         }
     });
 })();

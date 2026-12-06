@@ -2742,14 +2742,14 @@ body.booking-popup-locked {
 }
 
 .whatsapp-fixed-btn .whatsapp-pulse-dot {
-    background: #EF4444;
-    box-shadow: 0 0 8px #EF4444;
-    animation: redPulse 1.6s ease-in-out infinite;
+    background: #FF1E1E;
+    box-shadow: 0 0 10px #FF1E1E;
+    animation: redAlertBlink 0.9s ease-in-out infinite;
 }
 
-@keyframes redPulse {
-    0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 6px #EF4444; }
-    50% { opacity: 0.45; transform: scale(1.25); box-shadow: 0 0 12px #EF4444; }
+@keyframes redAlertBlink {
+    0%, 45% { opacity: 1; transform: scale(1.15); box-shadow: 0 0 10px #FF1E1E; }
+    55%, 100% { opacity: 0.12; transform: scale(0.85); box-shadow: none; }
 }
 
 .booking-floating-trigger {
@@ -3164,7 +3164,7 @@ body.booking-popup-locked {
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 900;
+    z-index: 1595;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3313,7 +3313,8 @@ body.booking-popup-locked {
     padding: 1rem;
     opacity: 1;
     visibility: visible;
-    transition: opacity 240ms ease, visibility 240ms ease;
+    pointer-events: auto;
+    transition: opacity 280ms ease, visibility 280ms ease;
 }
 
 .christmas-popup-overlay.hidden {
@@ -3323,9 +3324,10 @@ body.booking-popup-locked {
 }
 
 .christmas-popup-backdrop {
-    position: absolute;
+    position: fixed;
     inset: 0;
-    background: rgba(4, 4, 5, 0.8);
+    z-index: 1590;
+    background: rgba(4, 4, 5, 0.78);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     cursor: pointer;
@@ -3333,7 +3335,7 @@ body.booking-popup-locked {
 
 .christmas-popup-card {
     position: relative;
-    z-index: 2;
+    z-index: 1605;
     width: min(calc(100vw - 24px), 440px);
     background: var(--bg-surface);
     border: 1px solid rgba(220, 38, 38, 0.45);
@@ -3372,17 +3374,37 @@ body.booking-popup-locked {
 }
 
 .christmas-popup-badge {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    padding: 0.38rem 0.9rem;
+    padding: 0.42rem 0.95rem;
     border-radius: var(--radius-pill);
     background: linear-gradient(135deg, #B91C1C 0%, #7F1D1D 100%);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     color: #FFFFFF;
     font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 0.12em;
+    box-shadow: 0 0 16px rgba(220, 38, 38, 0.4);
+}
+
+.christmas-popup-badge::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+    transform: skewX(-20deg);
+    animation: christmasBadgeShine 2.6s ease-in-out infinite;
+}
+
+@keyframes christmasBadgeShine {
+    0% { left: -120%; }
+    55%, 100% { left: 150%; }
 }
 
 .christmas-popup-title {
@@ -3441,6 +3463,26 @@ body.booking-popup-locked {
     cursor: pointer;
 }
 
-.christmas-popup-dismiss:hover {
+.christmas-popup-dismiss-btn {
+    width: 100%;
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #FFFFFF;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    border-radius: var(--radius-control);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.christmas-popup-dismiss-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
     color: #FFFFFF;
 }
