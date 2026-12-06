@@ -4181,3 +4181,10 @@ body.booking-popup-locked {
         display: none;
     }
 }
+
+@media (max-width: 600px) {
+    .booking-floating-trigger {
+        bottom: 68px !important;
+        right: 16px !important;
+    }
+}
