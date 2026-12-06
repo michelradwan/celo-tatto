@@ -2917,3 +2917,107 @@ body.booking-popup-locked {
         display: none;
     }
 }
+
+/* ==========================================================================
+   ALINHAMENTO CENTRALIZADO GLOBAL (SOLICITADO PELO USUÁRIO)
+   ========================================================================== */
+.hero-content,
+.artist-content-col,
+.studio-content-col,
+.events-content-col,
+.award-content-col,
+.booking-info-col,
+.footer-brand-col,
+.footer-contacts-col,
+.footer-address-col {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-specialty,
+.artist-bio p,
+.studio-text,
+.events-bio,
+.events-cta-text,
+.award-description,
+.footer-tagline {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero-actions,
+.artist-badges,
+.social-icons,
+.section-title-wrapper.left-aligned,
+.ideal-title,
+.ideal-list li,
+.footer-logo,
+.contact-list li,
+.address-text,
+.hours-text {
+    justify-content: center;
+}
+
+.social-block,
+.social-block.align-left,
+.events-cta-wrap {
+    align-items: center;
+    text-align: center;
+}
+
+.service-card,
+.aftercare-card,
+.award-feature-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.events-safety-note {
+    border-left: none;
+    border-top: 1px solid var(--border-gold);
+    border-bottom: 1px solid var(--border-gold);
+    padding: 0.9rem 1rem;
+    text-align: center;
+}
+
+.accordion-header span {
+    flex: 1;
+    text-align: center;
+}
+
+.accordion-content p {
+    text-align: center;
+}
+
+.gallery-overlay {
+    align-items: center;
+    text-align: center;
+}
+
+.booking-popup-header {
+    align-items: center;
+    text-align: center;
+    padding-right: 0;
+}
+
+.booking-schedule-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.schedule-card-info {
+    align-items: center;
+}
+
+.guest-artists-title {
+    justify-content: center;
+}
+
+.booking-deposit-notice {
+    justify-content: center;
+    text-align: center;
+}
