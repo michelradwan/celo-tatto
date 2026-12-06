@@ -10,26 +10,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let targetScrollY = window.scrollY;
     let currentScrollY = window.scrollY;
+    let heroRafId = null;
 
     function lerp(start, end, factor) {
         return start + (end - start) * factor;
     }
 
-    function animateHeroExitLoop() {
+    function renderHeroFrame() {
         targetScrollY = window.scrollY;
-        currentScrollY = lerp(currentScrollY, targetScrollY, 0.055);
+        const delta = targetScrollY - currentScrollY;
+        currentScrollY = Math.abs(delta) < 0.08 ? targetScrollY : lerp(currentScrollY, targetScrollY, 0.085);
 
         if (header) {
-            if (currentScrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
+            header.classList.toggle('scrolled', currentScrollY > 50);
         }
 
         if (heroWrapper && heroSection) {
             const wrapperHeight = heroWrapper.offsetHeight - window.innerHeight;
-            if (wrapperHeight > 0) {
+            if (wrapperHeight > 0 && currentScrollY <= heroWrapper.offsetHeight + 80) {
                 const rawProgress = Math.min(1, Math.max(0, currentScrollY / wrapperHeight));
                 const isMobile = window.innerWidth <= 768;
                 const isTablet = window.innerWidth <= 1199;
@@ -61,10 +59,22 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        requestAnimationFrame(animateHeroExitLoop);
+        if (Math.abs(targetScrollY - currentScrollY) > 0.08) {
+            heroRafId = requestAnimationFrame(renderHeroFrame);
+        } else {
+            heroRafId = null;
+        }
     }
 
-    requestAnimationFrame(animateHeroExitLoop);
+    function scheduleHeroFrame() {
+        if (!heroRafId) {
+            heroRafId = requestAnimationFrame(renderHeroFrame);
+        }
+    }
+
+    window.addEventListener('scroll', scheduleHeroFrame, { passive: true });
+    window.addEventListener('resize', scheduleHeroFrame, { passive: true });
+    renderHeroFrame();
 
     // 2. Mobile menu toggle (with ARIA & Escape support)
     const mobileMenuToggle = document.getElementById('mobileMenuToggle');
@@ -102,28 +112,46 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Progressive Scroll Reveal Section Animations (Reduced-Motion & Fail-Safe)
+    // 3. High-FPS GPU-Composited Per-Section Entrance Choreography
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const revealSections = document.querySelectorAll('.reveal-section');
+
+    function revealVisibleSectionsFallback() {
+        revealSections.forEach(section => {
+            if (!section.classList.contains('visible')) {
+                const rect = section.getBoundingClientRect();
+                if (rect.top < window.innerHeight + 60) {
+                    section.classList.add('visible');
+                }
+            }
+        });
+    }
+
     if (!motionQuery.matches && 'IntersectionObserver' in window && revealSections.length > 0) {
         document.documentElement.classList.add('js-reveal-ready');
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+                    requestAnimationFrame(() => {
+                        entry.target.classList.add('visible');
+                    });
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
 
         revealSections.forEach(section => {
             const rect = section.getBoundingClientRect();
-            if (rect.top < window.innerHeight * 0.95) {
+            if (rect.top < window.innerHeight * 0.92) {
                 section.classList.add('visible');
             } else {
                 observer.observe(section);
             }
         });
+
+        // Anchor click / fast scroll safety check
+        window.addEventListener('hashchange', () => setTimeout(revealVisibleSectionsFallback, 120), { passive: true });
+        window.addEventListener('scroll', revealVisibleSectionsFallback, { passive: true });
     } else {
         revealSections.forEach(section => section.classList.add('visible'));
     }
@@ -954,6 +982,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function draw() {
+        if (document.hidden) {
+            animId = null;
+            return;
+        }
         ctx.clearRect(0, 0, width, height);
         for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
@@ -979,6 +1011,11 @@ document.addEventListener('DOMContentLoaded', () => {
     resize();
     draw();
     window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !reducedMotion.matches && !animId) {
+            draw();
+        }
+    });
     reducedMotion.addEventListener('change', (e) => {
         if (e.matches && animId) {
             cancelAnimationFrame(animId);

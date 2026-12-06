@@ -111,21 +111,285 @@ section[id],
     text-align: left;
 }
 
-/* PROGRESSIVE SECTION REVEAL (SAFE BY DEFAULT) */
+/* PERFORMANCE & GPU-COMPOSITED PER-SECTION ENTRANCE CHOREOGRAPHY */
 .reveal-section {
     opacity: 1;
     transform: none;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 680px;
 }
 
 html.js-reveal-ready .reveal-section {
     opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 360ms cubic-bezier(0.16, 1, 0.3, 1), transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.js-reveal-ready .reveal-section.visible {
     opacity: 1;
-    transform: translateY(0);
+}
+
+/* Section Title & Gold Hairline Reveal */
+html.js-reveal-ready .reveal-section .gold-line {
+    transform: scaleX(0);
+    transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+}
+
+html.js-reveal-ready .reveal-section.visible .gold-line {
+    transform: scaleX(1);
+}
+
+html.js-reveal-ready .reveal-section .section-title {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .reveal-section.visible .section-title {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* 1) SERVICES: Staggered Elevation */
+html.js-reveal-ready .services-section .service-card {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.975);
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+html.js-reveal-ready .services-section.visible .service-card:nth-child(1) { transition-delay: 40ms, 40ms, 0ms, 0ms; }
+html.js-reveal-ready .services-section.visible .service-card:nth-child(2) { transition-delay: 105ms, 105ms, 0ms, 0ms; }
+html.js-reveal-ready .services-section.visible .service-card:nth-child(3) { transition-delay: 170ms, 170ms, 0ms, 0ms; }
+html.js-reveal-ready .services-section.visible .service-card:nth-child(4) { transition-delay: 235ms, 235ms, 0ms, 0ms; }
+
+html.js-reveal-ready .services-section.visible .service-card {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 2) ARTIST: Editorial Split-Glide + Badge Cascade */
+html.js-reveal-ready .artist-section .artist-image-col {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0) scale(0.97);
+    transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .artist-section .artist-content-col {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+    transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+}
+
+html.js-reveal-ready .artist-section.visible .artist-image-col,
+html.js-reveal-ready .artist-section.visible .artist-content-col {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+html.js-reveal-ready .artist-section .artist-badge-item {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .artist-section.visible .artist-badge-item:nth-child(1) { transition-delay: 180ms; }
+html.js-reveal-ready .artist-section.visible .artist-badge-item:nth-child(2) { transition-delay: 240ms; }
+html.js-reveal-ready .artist-section.visible .artist-badge-item:nth-child(3) { transition-delay: 300ms; }
+
+html.js-reveal-ready .artist-section.visible .artist-badge-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* 3) STUDIO: Lens Focus Scale + Thumb Cascade */
+html.js-reveal-ready .studio-section .studio-main-frame {
+    opacity: 0;
+    transform: scale(0.945);
+    transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .studio-section.visible .studio-main-frame {
+    opacity: 1;
+    transform: scale(1);
+}
+
+html.js-reveal-ready .studio-section .studio-thumb {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.92);
+    transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition-fast);
+}
+
+html.js-reveal-ready .studio-section.visible .studio-thumb:nth-child(1) { transition-delay: 120ms, 120ms, 0ms; }
+html.js-reveal-ready .studio-section.visible .studio-thumb:nth-child(2) { transition-delay: 165ms, 165ms, 0ms; }
+html.js-reveal-ready .studio-section.visible .studio-thumb:nth-child(3) { transition-delay: 210ms, 210ms, 0ms; }
+html.js-reveal-ready .studio-section.visible .studio-thumb:nth-child(4) { transition-delay: 255ms, 255ms, 0ms; }
+
+html.js-reveal-ready .studio-section.visible .studio-thumb {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+html.js-reveal-ready .studio-section .studio-content-col {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 440ms cubic-bezier(0.22, 1, 0.36, 1) 100ms, transform 440ms cubic-bezier(0.22, 1, 0.36, 1) 100ms;
+}
+
+html.js-reveal-ready .studio-section.visible .studio-content-col {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* 4) GALLERY: Seal Pop + Horizontal Track Glide */
+html.js-reveal-ready .gallery-section .badge-seal {
+    opacity: 0;
+    transform: scale(0.84);
+    transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .gallery-section.visible .badge-seal {
+    opacity: 1;
+    transform: scale(1);
+}
+
+html.js-reveal-ready .gallery-section .gallery-slider-container {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0) scale(0.98);
+    transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, transform 480ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+}
+
+html.js-reveal-ready .gallery-section.visible .gallery-slider-container {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 5) EVENTS: Stage Lift + Checklist Cascade */
+html.js-reveal-ready .events-section .events-image-col {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.97);
+    transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .events-section.visible .events-image-col {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+html.js-reveal-ready .events-section .ideal-list li {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1), transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .events-section.visible .ideal-list li:nth-child(1) { transition-delay: 80ms; }
+html.js-reveal-ready .events-section.visible .ideal-list li:nth-child(2) { transition-delay: 120ms; }
+html.js-reveal-ready .events-section.visible .ideal-list li:nth-child(3) { transition-delay: 160ms; }
+html.js-reveal-ready .events-section.visible .ideal-list li:nth-child(4) { transition-delay: 200ms; }
+html.js-reveal-ready .events-section.visible .ideal-list li:nth-child(5) { transition-delay: 240ms; }
+html.js-reveal-ready .events-section.visible .ideal-list li:nth-child(6) { transition-delay: 280ms; }
+html.js-reveal-ready .events-section.visible .ideal-list li:nth-child(7) { transition-delay: 320ms; }
+
+html.js-reveal-ready .events-section.visible .ideal-list li {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* 6) AWARD: Trophy Tilt Settle + Feature Cascade */
+html.js-reveal-ready .award-section .award-frame {
+    opacity: 0;
+    transform: scale(0.94) rotate(-1deg);
+    transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .award-section.visible .award-frame {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+html.js-reveal-ready .award-section .award-feature-item {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1), transform 380ms cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition-fast);
+}
+
+html.js-reveal-ready .award-section.visible .award-feature-item:nth-child(1) { transition-delay: 140ms, 140ms, 0ms; }
+html.js-reveal-ready .award-section.visible .award-feature-item:nth-child(2) { transition-delay: 220ms, 220ms, 0ms; }
+
+html.js-reveal-ready .award-section.visible .award-feature-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* 7) AFTERCARE: Sequential 4-Step Cascade */
+html.js-reveal-ready .aftercare-section .aftercare-card {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.975);
+    transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1), transform 400ms cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+html.js-reveal-ready .aftercare-section.visible .aftercare-card:nth-child(1) { transition-delay: 40ms, 40ms, 0ms, 0ms; }
+html.js-reveal-ready .aftercare-section.visible .aftercare-card:nth-child(2) { transition-delay: 105ms, 105ms, 0ms, 0ms; }
+html.js-reveal-ready .aftercare-section.visible .aftercare-card:nth-child(3) { transition-delay: 170ms, 170ms, 0ms, 0ms; }
+html.js-reveal-ready .aftercare-section.visible .aftercare-card:nth-child(4) { transition-delay: 235ms, 235ms, 0ms, 0ms; }
+
+html.js-reveal-ready .aftercare-section.visible .aftercare-card {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 8) FAQ: Accordion Stagger + Portrait Scale */
+html.js-reveal-ready .faq-section .accordion-item {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .faq-section.visible .accordion-item:nth-child(1) { transition-delay: 40ms; }
+html.js-reveal-ready .faq-section.visible .accordion-item:nth-child(2) { transition-delay: 95ms; }
+html.js-reveal-ready .faq-section.visible .accordion-item:nth-child(3) { transition-delay: 150ms; }
+html.js-reveal-ready .faq-section.visible .accordion-item:nth-child(4) { transition-delay: 205ms; }
+html.js-reveal-ready .faq-section.visible .accordion-item:nth-child(5) { transition-delay: 260ms; }
+
+html.js-reveal-ready .faq-section.visible .accordion-item {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+html.js-reveal-ready .faq-section .tools-image-container {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, transform 460ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+html.js-reveal-ready .faq-section.visible .tools-image-container {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* 9) BOOKING: Form & Info Balanced Entrance */
+html.js-reveal-ready .booking-section .booking-info-col {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal-ready .booking-section .booking-form-col {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.985);
+    transition: opacity 450ms cubic-bezier(0.22, 1, 0.36, 1) 90ms, transform 450ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+}
+
+html.js-reveal-ready .booking-section.visible .booking-info-col,
+html.js-reveal-ready .booking-section.visible .booking-form-col {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (max-width: 1024px) {
+    html.js-reveal-ready .artist-section .artist-image-col,
+    html.js-reveal-ready .artist-section .artist-content-col,
+    html.js-reveal-ready .gallery-section .gallery-slider-container {
+        transform: translate3d(0, 18px, 0);
+    }
 }
 
 /* SECTION TITLES */
@@ -3010,4 +3274,13 @@ body.booking-popup-locked {
 .booking-deposit-notice {
     justify-content: center;
     text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.js-reveal-ready .reveal-section,
+    html.js-reveal-ready .reveal-section * {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
 }

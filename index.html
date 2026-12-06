@@ -6,19 +6,23 @@
     <title>Celo Tattoo — Especialista Fine Line | Amontada & Acaraú - CE</title>
     <meta name="description" content="Marcelo Rodrigues de Souza (Celo Tattoo), 27 anos, tatuador há mais de 5 anos especialista em Fine Line (traços finos) e premiado como Melhor Tatuador de Acaraú 2026. Atendimento em Acaraú - CE e Amontada - CE.">
     
-    <!-- Google Fonts Premium Editorial: Cormorant Garamond & Manrope -->
+    <!-- Resource Hints & Preloads -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="preload" href="images/capa_hero.png" as="image" fetchpriority="high">
+    <link rel="preload" href="images/logo_hero_superior.png" as="image" fetchpriority="high">
+    <link rel="preload" href="style.css" as="style">
+
+    <!-- Google Fonts Premium Editorial: Cormorant Garamond & Manrope -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Awesome Icons (Non-blocking load) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
     
     <!-- Custom Styles -->
     <link rel="stylesheet" href="style.css">
-    
-    <!-- Preload Booking Poster Image (Non-blocking) -->
-    <link rel="preload" href="images/agenda-dez-2026.jpeg" as="image" fetchpriority="low">
 </head>
 <body>
     <canvas id="christmasSnowCanvas" aria-hidden="true"></canvas>
@@ -27,7 +31,7 @@
     <header class="site-header" id="header">
         <div class="header-container">
             <a href="#hero" class="logo">
-                <img src="images/logo_hero_superior.png" alt="Celo Tattoo Logo" class="header-logo-img">
+                <img src="images/logo_hero_superior.png" alt="Celo Tattoo Logo" class="header-logo-img" fetchpriority="high" decoding="async">
             </a>
 
             <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
@@ -161,7 +165,7 @@
             <div class="artist-layout">
                 <div class="artist-image-col">
                     <div class="image-frame">
-                        <img src="images/foto_do_celo.png" alt="Marcelo Rodrigues de Souza — Celo Tattoo" loading="lazy">
+                        <img src="images/foto_do_celo.png" alt="Marcelo Rodrigues de Souza — Celo Tattoo" loading="lazy" decoding="async">
                     </div>
                 </div>
 
@@ -207,7 +211,7 @@
                 <div class="studio-image-col">
                     <div class="studio-showcase">
                         <div class="studio-main-frame">
-                            <img id="studioMainImg" src="images/new_studio_1.jpeg" alt="Espaço Exclusivo Celo Tattoo" loading="lazy">
+                            <img id="studioMainImg" src="images/new_studio_1.jpeg" alt="Espaço Exclusivo Celo Tattoo" loading="lazy" decoding="async">
                             <div class="image-gold-border"></div>
                             <div class="studio-badge-exclusive">
                                 <i class="fas fa-gem"></i> ESPAÇO EXCLUSIVO
@@ -215,16 +219,16 @@
                         </div>
                         <div class="studio-thumbs-strip" id="studioThumbs">
                             <button type="button" class="studio-thumb active" data-img="images/new_studio_1.jpeg" aria-label="Ver foto 1 do estúdio - Sala de Atendimento">
-                                <img src="images/new_studio_1.jpeg" alt="Sala de Atendimento Celo Tattoo">
+                                <img src="images/new_studio_1.jpeg" alt="Sala de Atendimento Celo Tattoo" loading="lazy" decoding="async">
                             </button>
                             <button type="button" class="studio-thumb" data-img="images/new_studio_2.jpeg" aria-label="Ver foto 2 do estúdio - Iluminação e Equipamentos">
-                                <img src="images/new_studio_2.jpeg" alt="Iluminação e Conforto Celo Tattoo">
+                                <img src="images/new_studio_2.jpeg" alt="Iluminação e Conforto Celo Tattoo" loading="lazy" decoding="async">
                             </button>
                             <button type="button" class="studio-thumb" data-img="images/new_studio_3.jpeg" aria-label="Ver foto 3 do estúdio - Bancada e Materiais">
-                                <img src="images/new_studio_3.jpeg" alt="Materiais Esterilizados e Tecnologia">
+                                <img src="images/new_studio_3.jpeg" alt="Materiais Esterilizados e Tecnologia" loading="lazy" decoding="async">
                             </button>
                             <button type="button" class="studio-thumb" data-img="images/new_studio_5.jpeg" aria-label="Ver foto 4 do estúdio - Conforto e Premiações">
-                                <img src="images/new_studio_5.jpeg" alt="Ambiente e Certificados">
+                                <img src="images/new_studio_5.jpeg" alt="Ambiente e Certificados" loading="lazy" decoding="async">
                             </button>
                         </div>
                     </div>
@@ -259,7 +263,7 @@
         <div class="container relative">
             
             <div class="badge-seal">
-                <img src="images/logo_top_excelencia.png" alt="Selo Prêmio Top Excelência Acaraú 2026" class="badge-seal-img">
+                <img src="images/logo_top_excelencia.png" alt="Selo Prêmio Top Excelência Acaraú 2026" class="badge-seal-img" loading="lazy" decoding="async">
             </div>
 
             <div class="section-title-wrapper">
@@ -278,7 +282,7 @@
                         <!-- Slide 1 -->
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card">
-                                <img src="images/tattoo_1.jpg" alt="Tatuagem Autoral Celo Tattoo" loading="lazy">
+                                <img src="images/tattoo_1.jpg" alt="Tatuagem Autoral Celo Tattoo" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">BLACK & GREY</span>
                                     <h4 class="gallery-caption">Realismo em Sombra</h4>
@@ -289,7 +293,7 @@
                         <!-- Slide 2 -->
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card">
-                                <img src="images/tattoo_2.jpg" alt="Tatuagem Traço Fino Celo Tattoo" loading="lazy">
+                                <img src="images/tattoo_2.jpg" alt="Tatuagem Traço Fino Celo Tattoo" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">FINE LINE</span>
                                     <h4 class="gallery-caption">Traço Fino & Delicado</h4>
@@ -301,7 +305,7 @@
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card smart-frame-card">
                                 <div class="blurred-bg" style="background-image: url('images/tattoo_3.jpg');"></div>
-                                <img src="images/tattoo_3.jpg" alt="Projeto Autoral Celo Tattoo" class="smart-contain-img" loading="lazy">
+                                <img src="images/tattoo_3.jpg" alt="Projeto Autoral Celo Tattoo" class="smart-contain-img" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">AUTORAL</span>
                                     <h4 class="gallery-caption">Projeto Sob Medida</h4>
@@ -312,7 +316,7 @@
                         <!-- Slide 4 -->
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card">
-                                <img src="images/tattoo_4.jpg" alt="Fechamento de Arte Celo Tattoo" loading="lazy">
+                                <img src="images/tattoo_4.jpg" alt="Fechamento de Arte Celo Tattoo" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">FECHAMENTO</span>
                                     <h4 class="gallery-caption">Composição Completa</h4>
@@ -323,7 +327,7 @@
                         <!-- Slide 5 -->
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card">
-                                <img src="images/tattoo_5.jpg" alt="Sombreamento Profundo Celo Tattoo" loading="lazy">
+                                <img src="images/tattoo_5.jpg" alt="Sombreamento Profundo Celo Tattoo" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">SOMBRA PROFUNDA</span>
                                     <h4 class="gallery-caption">Contraste & Textura</h4>
@@ -335,7 +339,7 @@
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card smart-frame-card">
                                 <div class="blurred-bg" style="background-image: url('images/tattoo_6.jpg');"></div>
-                                <img src="images/tattoo_6.jpg" alt="Precisão Técnica Celo Tattoo" class="smart-contain-img" loading="lazy">
+                                <img src="images/tattoo_6.jpg" alt="Precisão Técnica Celo Tattoo" class="smart-contain-img" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">PRECISE LINE</span>
                                     <h4 class="gallery-caption">Precisão Técnica</h4>
@@ -347,7 +351,7 @@
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card smart-frame-card">
                                 <div class="blurred-bg" style="background-image: url('images/tattoo_7.jpg');"></div>
-                                <img src="images/tattoo_7.jpg" alt="Arte Exclusiva Celo Tattoo" class="smart-contain-img" loading="lazy">
+                                <img src="images/tattoo_7.jpg" alt="Arte Exclusiva Celo Tattoo" class="smart-contain-img" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">EXCLUSIVO</span>
                                     <h4 class="gallery-caption">Arte sob Medida</h4>
@@ -358,7 +362,7 @@
                         <!-- Slide 8 -->
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card">
-                                <img src="images/tattoo_8.jpg" alt="Realismo Celo Tattoo" loading="lazy">
+                                <img src="images/tattoo_8.jpg" alt="Realismo Celo Tattoo" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">REALISMO</span>
                                     <h4 class="gallery-caption">Acabamento Premium</h4>
@@ -369,7 +373,7 @@
                         <!-- Slide 9 -->
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card">
-                                <img src="images/tattoo_9.jpg" alt="Trabalho em Preto e Cinza Celo Tattoo" loading="lazy">
+                                <img src="images/tattoo_9.jpg" alt="Trabalho em Preto e Cinza Celo Tattoo" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">BLACKWORK</span>
                                     <h4 class="gallery-caption">Pigmentação Intensa</h4>
@@ -380,7 +384,7 @@
                         <!-- Slide 10 -->
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card">
-                                <img src="images/tattoo_10.jpg" alt="Detalhe de Tatuagem Celo Tattoo" loading="lazy">
+                                <img src="images/tattoo_10.jpg" alt="Detalhe de Tatuagem Celo Tattoo" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">DETALHAMENTO</span>
                                     <h4 class="gallery-caption">Riqueza em Detalhes</h4>
@@ -391,7 +395,7 @@
                         <!-- Slide 11 -->
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card">
-                                <img src="images/tattoo_11.jpg" alt="Tatuagem em Alta Definição Celo Tattoo" loading="lazy">
+                                <img src="images/tattoo_11.jpg" alt="Tatuagem em Alta Definição Celo Tattoo" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">ALTA DEFINIÇÃO</span>
                                     <h4 class="gallery-caption">Definição & Suavidade</h4>
@@ -403,7 +407,7 @@
                         <div class="gallery-slide">
                             <div class="gallery-item horizontal-card smart-frame-card">
                                 <div class="blurred-bg" style="background-image: url('images/tattoo_12.jpg');"></div>
-                                <img src="images/tattoo_12.jpg" alt="Tatuagem Autoral Realismo Celo Tattoo" class="smart-contain-img" loading="lazy">
+                                <img src="images/tattoo_12.jpg" alt="Tatuagem Autoral Realismo Celo Tattoo" class="smart-contain-img" loading="lazy" decoding="async">
                                 <div class="gallery-overlay">
                                     <span class="gallery-cat">AUTORAL PREMIUM</span>
                                     <h4 class="gallery-caption">Peça Única</h4>
@@ -437,7 +441,7 @@
             <div class="events-layout">
                 <div class="events-image-col">
                     <div class="events-card-frame video-frame-container">
-                        <video id="eventVideo" class="events-video-element" poster="images/foto_nosso_studio.png" preload="metadata" playsinline>
+                        <video id="eventVideo" class="events-video-element" poster="images/foto_nosso_studio.png" preload="none" playsinline>
                             <source src="images/celotattoo.mp4" type="video/mp4">
                             Seu navegador não suporta vídeos HTML5.
                         </video>
@@ -513,7 +517,7 @@
             <div class="award-layout">
                 <div class="award-image-col">
                     <div class="award-frame">
-                        <img src="images/premio_excelencia.png" alt="Prêmio Top Excelência Acaraú 2026 - Celo Tattoo" loading="lazy">
+                        <img src="images/premio_excelencia.png" alt="Prêmio Top Excelência Acaraú 2026 - Celo Tattoo" loading="lazy" decoding="async">
                         <div class="award-glow-border"></div>
                     </div>
                 </div>
@@ -665,7 +669,7 @@
 
                 <div class="faq-tools-col">
                     <div class="tools-image-container">
-                        <img src="images/image_secao_ultima.png" alt="Celo Tattoo — Arte Autoral em Costas" loading="lazy">
+                        <img src="images/image_secao_ultima.png" alt="Celo Tattoo — Arte Autoral em Costas" loading="lazy" decoding="async">
                     </div>
                 </div>
             </div>
@@ -776,7 +780,7 @@
                 
                 <div class="footer-brand-col">
                     <div class="footer-logo">
-                        <img src="images/logo_hero_superior.png" alt="Celo Tattoo Logo" class="footer-logo-img">
+                        <img src="images/logo_hero_superior.png" alt="Celo Tattoo Logo" class="footer-logo-img" loading="lazy" decoding="async">
                     </div>
                     <p class="footer-tagline">Arte autoral na pele com segurança e estilo.</p>
                 </div>
@@ -967,7 +971,7 @@
     </button>
 
     <!-- Custom Scripts -->
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 
     <!-- BOTÃO FLUTUANTE QUICK ACTION WHATSAPP (CONVERSÃO DIRETA) -->
     <a href="https://wa.me/558586981745?text=Ol%C3%A1%2C%20Celo!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20para%20minha%20tatuagem." target="_blank" rel="noopener noreferrer" class="whatsapp-fixed-btn" aria-label="Falar diretamente no WhatsApp">
