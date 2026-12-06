@@ -9,6 +9,7 @@
     <!-- Resource Hints & Preloads -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
     <link rel="preload" href="images/capa_hero.png" as="image" fetchpriority="high">
     <link rel="preload" href="images/logo_hero_superior.png" as="image" fetchpriority="high">
@@ -26,6 +27,13 @@
 </head>
 <body>
     <canvas id="christmasSnowCanvas" aria-hidden="true"></canvas>
+
+    <!-- AVISO DISCRETO EDIÇÃO ESPECIAL DE NATAL -->
+    <div class="christmas-theme-pill" id="christmasThemePill" role="status" aria-live="polite">
+        <i class="fas fa-snowflake" aria-hidden="true"></i>
+        <span>EDIÇÃO ESPECIAL DE NATAL &bull; AGENDA DEZEMBRO</span>
+        <button type="button" class="christmas-pill-close" id="christmasPillClose" aria-label="Fechar aviso de Natal">&times;</button>
+    </div>
 
     <!-- HEADER -->
     <header class="site-header" id="header">

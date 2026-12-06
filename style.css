@@ -3292,3 +3292,72 @@ body.booking-popup-locked {
         transition: none !important;
     }
 }
+
+/* ==========================================================================
+   AVISO DISCRETO — EDIÇÃO ESPECIAL DE NATAL
+   ========================================================================== */
+.christmas-theme-pill {
+    position: fixed;
+    top: 74px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 950;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.38rem 0.75rem 0.38rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background: rgba(17, 17, 19, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-gold);
+    color: var(--gold-light);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.christmas-theme-pill.hidden {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-8px);
+    pointer-events: none;
+}
+
+.christmas-theme-pill i {
+    color: #fff;
+    font-size: 0.72rem;
+}
+
+.christmas-pill-close {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: var(--text-muted);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    line-height: 1;
+    cursor: pointer;
+    margin-left: 0.15rem;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.christmas-pill-close:hover {
+    background: var(--gold-primary);
+    color: var(--bg-dark);
+}
+
+@media (max-width: 480px) {
+    .christmas-theme-pill {
+        top: 66px;
+        font-size: 0.6rem;
+        padding: 0.32rem 0.6rem 0.32rem 0.75rem;
+        max-width: calc(100vw - 24px);
+    }
+}

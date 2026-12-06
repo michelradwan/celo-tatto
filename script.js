@@ -1127,3 +1127,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 })();
+
+// Aviso discreto Edição Especial de Natal
+(function () {
+    const pill = document.getElementById('christmasThemePill');
+    const closeBtn = document.getElementById('christmasPillClose');
+    if (!pill || !closeBtn) return;
+
+    closeBtn.addEventListener('click', () => {
+        pill.classList.add('hidden');
+        setTimeout(() => { pill.style.display = 'none'; }, 240);
+    });
+})();
