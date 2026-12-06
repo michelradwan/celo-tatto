@@ -1,43 +1,70 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. Header Scroll State & Subtle Hero Motion (Optimized, Reduced-Motion Safe)
+    // 1. Extended Pinned Scroll & 240FPS LERP Animation for Hero Section
     const header = document.getElementById('header');
     const heroWrapper = document.getElementById('hero');
+    const heroSection = document.querySelector('.hero-section');
     const heroBg = document.querySelector('.hero-bg');
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let scrollTicking = false;
+    const heroContent = document.querySelector('.hero-content');
+    const heroOverlay = document.querySelector('.hero-overlay');
 
-    function updateScrollEffects() {
-        scrollTicking = false;
-        const y = window.scrollY;
+    let targetScrollY = window.scrollY;
+    let currentScrollY = window.scrollY;
 
-        if (header) {
-            header.classList.toggle('scrolled', y > 40);
-        }
-
-        if (heroBg && heroWrapper) {
-            if (motionQuery.matches || window.innerWidth < 1024) {
-                heroBg.style.transform = '';
-                return;
-            }
-            const heroHeight = heroWrapper.offsetHeight;
-            if (y <= heroHeight) {
-                const progress = Math.min(1, Math.max(0, y / heroHeight));
-                const translateY = progress * 28;
-                const scale = 1 + progress * 0.045;
-                heroBg.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-            }
-        }
+    function lerp(start, end, factor) {
+        return start + (end - start) * factor;
     }
 
-    window.addEventListener('scroll', () => {
-        if (!scrollTicking) {
-            scrollTicking = true;
-            requestAnimationFrame(updateScrollEffects);
+    function animateHeroExitLoop() {
+        targetScrollY = window.scrollY;
+        currentScrollY = lerp(currentScrollY, targetScrollY, 0.055);
+
+        if (header) {
+            if (currentScrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
         }
-    }, { passive: true });
-    window.addEventListener('resize', updateScrollEffects, { passive: true });
-    updateScrollEffects();
+
+        if (heroWrapper && heroSection) {
+            const wrapperHeight = heroWrapper.offsetHeight - window.innerHeight;
+            if (wrapperHeight > 0) {
+                const rawProgress = Math.min(1, Math.max(0, currentScrollY / wrapperHeight));
+                const isMobile = window.innerWidth <= 768;
+                const isTablet = window.innerWidth <= 1199;
+                const panProgress = Math.min(1, rawProgress / 0.7);
+
+                const maxBgTranslate = isMobile ? 35 : (isTablet ? 65 : 160);
+                const maxBgScale = isMobile ? 0.08 : (isTablet ? 0.14 : 0.22);
+                const maxContentTranslate = isMobile ? 35 : (isTablet ? 60 : 95);
+
+                if (heroBg) {
+                    const bgScale = 1 + panProgress * maxBgScale;
+                    const bgTranslateY = panProgress * maxBgTranslate;
+                    heroBg.style.transform = `translate3d(0, ${bgTranslateY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
+                }
+
+                if (heroContent) {
+                    const contentOpacity = Math.max(0, 1 - panProgress * 1.15);
+                    const contentTranslateY = -panProgress * maxContentTranslate;
+                    heroContent.style.opacity = contentOpacity.toFixed(4);
+                    heroContent.style.transform = `translate3d(0, ${contentTranslateY.toFixed(2)}px, 0)`;
+                }
+
+                if (heroOverlay) {
+                    const overlayOpacity = Math.min(0.85, 0.4 + panProgress * 0.45);
+                    heroOverlay.style.opacity = overlayOpacity.toFixed(4);
+                }
+
+                heroSection.style.opacity = '1';
+            }
+        }
+
+        requestAnimationFrame(animateHeroExitLoop);
+    }
+
+    requestAnimationFrame(animateHeroExitLoop);
 
     // 2. Mobile menu toggle (with ARIA & Escape support)
     const mobileMenuToggle = document.getElementById('mobileMenuToggle');
@@ -76,6 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 3. Progressive Scroll Reveal Section Animations (Reduced-Motion & Fail-Safe)
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const revealSections = document.querySelectorAll('.reveal-section');
     if (!motionQuery.matches && 'IntersectionObserver' in window && revealSections.length > 0) {
         document.documentElement.classList.add('js-reveal-ready');

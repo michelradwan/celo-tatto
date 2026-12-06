@@ -331,19 +331,21 @@ body.mobile-nav-open {
 }
 
 /* ==========================================================================
-   HERO SECTION (EDITORIAL, PROPORTIONAL, NO SCROLL TRAP)
+   HERO SECTION (ORIGINAL PINNED SCROLL PRESERVED)
    ========================================================================== */
 .hero-wrapper {
     position: relative;
+    height: 240vh;
 }
 
 .hero-section {
-    position: relative;
+    position: sticky;
+    top: 0;
     width: 100%;
-    min-height: clamp(540px, 84svh, 760px);
+    height: 100vh;
     display: flex;
     align-items: center;
-    padding: 6.75rem clamp(1.25rem, 4vw, 3.5rem) 4rem;
+    padding: 8rem 2.5rem 4rem 4rem;
     overflow: hidden;
     z-index: 10;
 }
@@ -352,94 +354,57 @@ body.mobile-nav-open {
     position: absolute;
     inset: 0;
     background-size: cover;
-    background-position: 72% center;
+    background-position: center right;
     z-index: 1;
-    filter: brightness(0.84) contrast(1.08);
-    will-change: transform;
+    filter: brightness(0.85) contrast(1.15);
+    will-change: transform, opacity;
+    transform: translate3d(0, 0, 0);
+    transition: none;
 }
 
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(95deg, rgba(9, 9, 11, 0.94) 0%, rgba(9, 9, 11, 0.72) 48%, rgba(9, 9, 11, 0.25) 100%);
+    background: linear-gradient(90deg, rgba(8,8,8,0.92) 0%, rgba(8,8,8,0.65) 45%, rgba(8,8,8,0.2) 100%);
     z-index: 2;
+    will-change: opacity;
+    transition: none;
 }
 
 .hero-content {
     position: relative;
     z-index: 10;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-}
-
-.hero-tagline {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(212, 175, 55, 0.1);
-    border: 1px solid var(--border-gold);
-    border-radius: var(--radius-pill);
-    padding: 0.42rem 1rem;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gold-light);
-    margin-bottom: 1.15rem;
+    max-width: 650px;
+    margin-top: 4rem;
+    will-change: transform, opacity;
+    transform: translate3d(0, 0, 0);
+    transition: none;
 }
 
 .hero-title {
     font-family: var(--font-heading);
-    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
     font-weight: 600;
-    line-height: 1.04;
-    letter-spacing: 0.03em;
+    line-height: 1.08;
+    letter-spacing: 0.04em;
     color: var(--text-white);
-    margin-bottom: 0.9rem;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 4px 25px rgba(0,0,0,0.9);
 }
 
-.hero-specialty {
-    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
-    color: #D4D4D8;
-    font-weight: 400;
-    max-width: 46ch;
-    margin-bottom: 1.75rem;
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    margin-bottom: 2rem;
-}
-
-.hero-cta-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.65rem;
-    background: var(--gold-gradient);
-    color: #09090B;
-    font-size: 0.82rem;
-    font-weight: 800;
-    letter-spacing: 0.1em;
+.hero-tagline {
+    display: inline-block;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid var(--gold-primary);
+    padding: 0.5rem 1.2rem;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    padding: 0.92rem 1.65rem;
-    border-radius: var(--radius-control);
-    border: none;
-    cursor: pointer;
-}
-
-.hero-cta-btn:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.07);
-}
-
-.hero-cta-btn:active {
-    transform: scale(0.98);
+    color: var(--gold-light);
+    margin-bottom: 2.2rem;
+    backdrop-filter: blur(6px);
 }
 
 .social-block {
@@ -2673,6 +2638,10 @@ body.booking-popup-locked {
 }
 
 @media (max-width: 1024px) {
+    .hero-wrapper {
+        height: 160vh;
+    }
+
     .services-section,
     .artist-section,
     .studio-section,
@@ -2776,21 +2745,43 @@ body.booking-popup-locked {
         padding: 3.5rem 0;
     }
 
+    .hero-wrapper {
+        height: 140vh;
+    }
+
     .hero-section {
-        min-height: min(74svh, 520px);
-        padding: 5.75rem 1.25rem 3rem;
+        height: 100vh;
+        height: 100svh;
+        height: 100dvh;
+        padding: 6rem 1.25rem 2.5rem 1.25rem;
     }
 
     .hero-bg {
-        background-position: 68% top;
+        background-position: 72% center;
     }
 
     .hero-overlay {
-        background: linear-gradient(180deg, rgba(9, 9, 11, 0.86) 0%, rgba(9, 9, 11, 0.65) 45%, rgba(9, 9, 11, 0.96) 100%);
+        background: linear-gradient(180deg, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0.68) 50%, rgba(8,8,8,0.95) 100%);
+    }
+
+    .hero-content {
+        margin-top: 1.5rem;
+        max-width: 100%;
     }
 
     .hero-scroll-indicator {
-        display: none;
+        bottom: 1.8rem;
+        gap: 0.35rem;
+    }
+
+    .mouse-icon {
+        width: 18px;
+        height: 30px;
+    }
+
+    .scroll-label {
+        font-size: 0.55rem;
+        letter-spacing: 2px;
     }
 
     .section-title-wrapper {
@@ -2921,7 +2912,6 @@ body.booking-popup-locked {
 /* ==========================================================================
    ALINHAMENTO CENTRALIZADO GLOBAL (SOLICITADO PELO USUÁRIO)
    ========================================================================== */
-.hero-content,
 .artist-content-col,
 .studio-content-col,
 .events-content-col,
@@ -2936,7 +2926,6 @@ body.booking-popup-locked {
     align-items: center;
 }
 
-.hero-specialty,
 .artist-bio p,
 .studio-text,
 .events-bio,
@@ -2947,9 +2936,7 @@ body.booking-popup-locked {
     margin-right: auto;
 }
 
-.hero-actions,
 .artist-badges,
-.social-icons,
 .section-title-wrapper.left-aligned,
 .ideal-title,
 .ideal-list li,
@@ -2960,11 +2947,14 @@ body.booking-popup-locked {
     justify-content: center;
 }
 
-.social-block,
 .social-block.align-left,
 .events-cta-wrap {
     align-items: center;
     text-align: center;
+}
+
+.social-block.align-left .social-icons {
+    justify-content: center;
 }
 
 .service-card,
