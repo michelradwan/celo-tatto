@@ -697,43 +697,22 @@ document.addEventListener('DOMContentLoaded', () => {
             openBookingPopup(triggerSource);
         }
 
-        // 1. Timer Trigger: 8 Seconds
-        const timerId = setTimeout(() => {
-            attemptAutoTrigger('timer');
-        }, 3500);
+        // Smart Trigger: only auto-opens 10s after user closes the Christmas notice.
+        // If user opens the popup manually first, cancel any pending timer.
+        let christmasFollowupTimer = null;
 
-        // 2. Scroll Trigger: 40% Scroll Depth
-        function handleScrollTrigger() {
-            if (hasAutoTriggered) {
-                window.removeEventListener('scroll', handleScrollTrigger);
-                return;
-            }
+        window.schedulePopupAfterChristmas = function() {
+            if (hasAutoTriggered || isPopupOpen || isFrequencyCapped()) return;
+            clearTimeout(christmasFollowupTimer);
+            christmasFollowupTimer = setTimeout(() => {
+                attemptAutoTrigger('christmas_dismiss_10s');
+            }, 10000);
+        };
 
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            if (docHeight <= 0) return;
-
-            const scrollPercentage = (window.scrollY / docHeight) * 100;
-            if (scrollPercentage >= 40) {
-                clearTimeout(timerId);
-                attemptAutoTrigger('scroll');
-                window.removeEventListener('scroll', handleScrollTrigger);
-            }
+        // Always show the discreet floating trigger so user can open anytime
+        if (celoBookingTrigger) {
+            celoBookingTrigger.style.display = 'inline-flex';
         }
-
-        window.addEventListener('scroll', handleScrollTrigger, { passive: true });
-
-        // 3. Desktop Exit Intent Trigger (Desktop only, mouse leaves top)
-        function handleExitIntent(e) {
-            if (window.innerWidth > 900 && e.clientY <= 10 && !hasAutoTriggered && !isPopupOpen) {
-                if (!isFrequencyCapped()) {
-                    clearTimeout(timerId);
-                    window.removeEventListener('scroll', handleScrollTrigger);
-                    attemptAutoTrigger('exit');
-                }
-            }
-        }
-
-        document.addEventListener('mouseleave', handleExitIntent);
 
         // Close Event Listeners
         if (celoBookingClose) {
@@ -792,6 +771,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             celoBookingTrigger.addEventListener('click', (e) => {
                 e.preventDefault();
+                clearTimeout(christmasFollowupTimer);
+                hasAutoTriggered = true;
+                setFrequencyCapTimestamp();
                 trackBookingPopupEvent('booking_popup_reopen', 'manual');
                 openBookingPopup('manual');
             });
@@ -1022,6 +1004,51 @@ document.addEventListener('DOMContentLoaded', () => {
         return off;
     }
 
+    // Pre-render crisp Candy Cane sprite (classic red & white striped hook)
+    function createCandyCaneSprite() {
+        const size = 64;
+        const off = document.createElement('canvas');
+        off.width = size * DPR;
+        off.height = size * DPR;
+        const octx = off.getContext('2d');
+        octx.scale(DPR, DPR);
+
+        octx.lineCap = 'round';
+        octx.lineJoin = 'round';
+
+        function traceCane() {
+            octx.beginPath();
+            octx.moveTo(38, 52);
+            octx.lineTo(38, 22);
+            octx.arc(28, 22, 10, 0, Math.PI, true);
+        }
+
+        octx.strokeStyle = '#FFFFFF';
+        octx.lineWidth = 7.5;
+        traceCane();
+        octx.stroke();
+
+        octx.save();
+        octx.globalCompositeOperation = 'source-atop';
+        octx.strokeStyle = '#DC2626';
+        octx.lineWidth = 4;
+        for (let y = -10; y < 70; y += 11) {
+            octx.beginPath();
+            octx.moveTo(10, y);
+            octx.lineTo(54, y + 14);
+            octx.stroke();
+        }
+        octx.restore();
+
+        octx.strokeStyle = 'rgba(255,255,255,0.45)';
+        octx.lineWidth = 1.5;
+        traceCane();
+        octx.stroke();
+
+        return off;
+    }
+
+    const candySprite = createCandyCaneSprite();
     const sprites = [
         createSnowflakeSprite(0),
         createSnowflakeSprite(1),
@@ -1050,16 +1077,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function createFlake(randomY) {
-        const depth = Math.random(); // 0 = far, 1 = near
-        const size = 9 + depth * 11; // 9px to 20px crisp crystals
+        const depth = Math.random();
+        const isCandy = Math.random() < 0.22;
+        const size = isCandy ? (16 + depth * 10) : (9 + depth * 11);
         return {
-            sprite: sprites[Math.floor(Math.random() * sprites.length)],
+            sprite: isCandy ? candySprite : sprites[Math.floor(Math.random() * sprites.length)],
             x: Math.random() * width,
             y: randomY ? Math.random() * height : -size - 10,
             size,
-            speedY: 22 + depth * 34, // px/sec (smooth & consistent across 60-240Hz)
+            speedY: 22 + depth * 34,
             speedX: (Math.random() - 0.5) * 12,
-            opacity: 0.24 + depth * 0.42,
+            opacity: isCandy ? (0.45 + depth * 0.35) : (0.24 + depth * 0.42),
             sway: Math.random() * Math.PI * 2,
             swaySpeed: 0.8 + Math.random() * 0.9,
             swayAmp: 8 + depth * 10,
@@ -1137,5 +1165,8 @@ document.addEventListener('DOMContentLoaded', () => {
     closeBtn.addEventListener('click', () => {
         pill.classList.add('hidden');
         setTimeout(() => { pill.style.display = 'none'; }, 240);
+        if (typeof window.schedulePopupAfterChristmas === 'function') {
+            window.schedulePopupAfterChristmas();
+        }
     });
 })();
