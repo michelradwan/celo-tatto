@@ -1,105 +1,104 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. Extended Pinned Scroll & 240FPS LERP Animation for Hero Section
+    // 1. Header Scroll State & Subtle Hero Motion (Optimized, Reduced-Motion Safe)
     const header = document.getElementById('header');
     const heroWrapper = document.getElementById('hero');
-    const heroSection = document.querySelector('.hero-section');
     const heroBg = document.querySelector('.hero-bg');
-    const heroContent = document.querySelector('.hero-content');
-    const heroOverlay = document.querySelector('.hero-overlay');
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let scrollTicking = false;
 
-    let targetScrollY = window.scrollY;
-    let currentScrollY = window.scrollY;
+    function updateScrollEffects() {
+        scrollTicking = false;
+        const y = window.scrollY;
 
-    // Linear Interpolation helper for 240fps-like butter smoothness with soft inertia
-    function lerp(start, end, factor) {
-        return start + (end - start) * factor;
-    }
-
-    function animateHeroExitLoop() {
-        targetScrollY = window.scrollY;
-
-        // Smoothly interpolate current scroll towards target scroll (factor 0.055 = silky inertia)
-        currentScrollY = lerp(currentScrollY, targetScrollY, 0.055);
-
-        // Header glassmorphism state
         if (header) {
-            if (currentScrollY > 50) {
-                header.classList.add('scrolled');
-            } else {
-                header.classList.remove('scrolled');
-            }
+            header.classList.toggle('scrolled', y > 40);
         }
 
-        // Extended Pinned Hero Motion (All viewports: Desktop, Tablet & Mobile)
-        if (heroWrapper && heroSection) {
-            const wrapperHeight = heroWrapper.offsetHeight - window.innerHeight;
-            
-            if (wrapperHeight > 0) {
-                const rawProgress = Math.min(1, Math.max(0, currentScrollY / wrapperHeight));
-                const isMobile = window.innerWidth <= 768;
-                const isTablet = window.innerWidth <= 1199;
-
-                const panProgress = Math.min(1, rawProgress / 0.7);
-
-                const maxBgTranslate = isMobile ? 35 : (isTablet ? 65 : 160);
-                const maxBgScale = isMobile ? 0.08 : (isTablet ? 0.14 : 0.22);
-                const maxContentTranslate = isMobile ? 35 : (isTablet ? 60 : 95);
-
-                if (heroBg) {
-                    const bgScale = 1 + panProgress * maxBgScale;
-                    const bgTranslateY = panProgress * maxBgTranslate;
-                    heroBg.style.transform = `translate3d(0, ${bgTranslateY.toFixed(2)}px, 0) scale(${bgScale.toFixed(4)})`;
-                }
-
-                if (heroContent) {
-                    const contentOpacity = Math.max(0, 1 - panProgress * 1.15);
-                    const contentTranslateY = -panProgress * maxContentTranslate;
-                    heroContent.style.opacity = contentOpacity.toFixed(4);
-                    heroContent.style.transform = `translate3d(0, ${contentTranslateY.toFixed(2)}px, 0)`;
-                }
-
-                if (heroOverlay) {
-                    const overlayOpacity = Math.min(0.85, 0.4 + panProgress * 0.45);
-                    heroOverlay.style.opacity = overlayOpacity.toFixed(4);
-                }
-
-                // Opacity remains 1 so screen NEVER turns black!
-                heroSection.style.opacity = '1';
+        if (heroBg && heroWrapper) {
+            if (motionQuery.matches || window.innerWidth < 1024) {
+                heroBg.style.transform = '';
+                return;
+            }
+            const heroHeight = heroWrapper.offsetHeight;
+            if (y <= heroHeight) {
+                const progress = Math.min(1, Math.max(0, y / heroHeight));
+                const translateY = progress * 28;
+                const scale = 1 + progress * 0.045;
+                heroBg.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
             }
         }
-
-        requestAnimationFrame(animateHeroExitLoop);
     }
 
-    // Start continuous 240fps smooth animation loop
-    requestAnimationFrame(animateHeroExitLoop);
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateScrollEffects);
+        }
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollEffects, { passive: true });
+    updateScrollEffects();
 
-    // 2. Mobile menu toggle
+    // 2. Mobile menu toggle (with ARIA & Escape support)
     const mobileMenuToggle = document.getElementById('mobileMenuToggle');
     const mainNav = document.querySelector('.main-nav');
 
+    function setMobileMenuState(open) {
+        if (!mobileMenuToggle || !mainNav) return;
+        mainNav.classList.toggle('active', open);
+        mobileMenuToggle.classList.toggle('open', open);
+        mobileMenuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.classList.toggle('mobile-nav-open', open);
+    }
+
     if (mobileMenuToggle && mainNav) {
-        mobileMenuToggle.addEventListener('click', () => {
-            mainNav.classList.toggle('active');
-            mobileMenuToggle.classList.toggle('open');
+        mobileMenuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setMobileMenuState(!mainNav.classList.contains('active'));
         });
 
         document.querySelectorAll('.main-nav a').forEach(link => {
-            link.addEventListener('click', () => {
-                mainNav.classList.remove('active');
-                mobileMenuToggle.classList.remove('open');
-            });
+            link.addEventListener('click', () => setMobileMenuState(false));
+        });
+
+        document.addEventListener('click', (e) => {
+            if (mainNav.classList.contains('active') && !mainNav.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+                setMobileMenuState(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mainNav.classList.contains('active')) {
+                setMobileMenuState(false);
+                mobileMenuToggle.focus();
+            }
         });
     }
 
-    // 3. Scroll Reveal Section Transition Animations
+    // 3. Progressive Scroll Reveal Section Animations (Reduced-Motion & Fail-Safe)
     const revealSections = document.querySelectorAll('.reveal-section');
-    revealSections.forEach(section => {
-        section.classList.add('visible');
-        section.style.opacity = '1';
-        section.style.transform = 'none';
-    });
+    if (!motionQuery.matches && 'IntersectionObserver' in window && revealSections.length > 0) {
+        document.documentElement.classList.add('js-reveal-ready');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+        revealSections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.95) {
+                section.classList.add('visible');
+            } else {
+                observer.observe(section);
+            }
+        });
+    } else {
+        revealSections.forEach(section => section.classList.add('visible'));
+    }
 
     // 4. Horizontal Gallery Slider & Carousel
     const galleryTrack = document.getElementById('galleryTrack');
@@ -112,8 +111,9 @@ document.addEventListener('DOMContentLoaded', () => {
         let currentIndex = 0;
 
         function getSlidesPerView() {
-            if (window.innerWidth <= 992) return 1;
-            return 2;
+            if (window.innerWidth >= 1024) return 3;
+            if (window.innerWidth >= 640) return 2;
+            return 1;
         }
 
         function getMaxIndex() {
@@ -225,18 +225,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. FAQ Accordion
     const accordionItems = document.querySelectorAll('.accordion-item');
 
-    accordionItems.forEach(item => {
-        const header = item.querySelector('.accordion-header');
-        
-        header.addEventListener('click', () => {
+    accordionItems.forEach((item, idx) => {
+        const accHeader = item.querySelector('.accordion-header');
+        if (!accHeader) return;
+        accHeader.setAttribute('aria-expanded', idx === 0 ? 'true' : 'false');
+
+        accHeader.addEventListener('click', () => {
             const isActive = item.classList.contains('active');
-            
+
             accordionItems.forEach(otherItem => {
                 otherItem.classList.remove('active');
+                const btn = otherItem.querySelector('.accordion-header');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
             });
 
             if (!isActive) {
                 item.classList.add('active');
+                accHeader.setAttribute('aria-expanded', 'true');
             }
         });
     });
