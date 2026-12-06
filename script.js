@@ -1156,17 +1156,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 })();
 
-// Aviso discreto Edição Especial de Natal
+// Pop-up Especial de Natal
 (function () {
-    const pill = document.getElementById('christmasThemePill');
+    const popup = document.getElementById('christmasPopup');
     const closeBtn = document.getElementById('christmasPillClose');
-    if (!pill || !closeBtn) return;
+    const dismissBtn = document.getElementById('christmasPopupDismiss');
+    const backdrop = document.getElementById('christmasPopupBackdrop');
+    const ctaBtn = document.getElementById('christmasPopupCta');
+    if (!popup) return;
 
-    closeBtn.addEventListener('click', () => {
-        pill.classList.add('hidden');
-        setTimeout(() => { pill.style.display = 'none'; }, 240);
-        if (typeof window.schedulePopupAfterChristmas === 'function') {
+    function closeChristmasPopup(scheduleFollowup) {
+        popup.classList.add('hidden');
+        popup.setAttribute('aria-hidden', 'true');
+        setTimeout(() => { popup.style.display = 'none'; }, 240);
+        if (scheduleFollowup && typeof window.schedulePopupAfterChristmas === 'function') {
             window.schedulePopupAfterChristmas();
+        }
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', () => closeChristmasPopup(true));
+    if (dismissBtn) dismissBtn.addEventListener('click', () => closeChristmasPopup(true));
+    if (backdrop) backdrop.addEventListener('click', () => closeChristmasPopup(true));
+    if (ctaBtn) ctaBtn.addEventListener('click', () => closeChristmasPopup(false));
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && popup.style.display !== 'none' && !popup.classList.contains('hidden')) {
+            closeChristmasPopup(true);
         }
     });
 })();

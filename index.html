@@ -28,11 +28,29 @@
 <body>
     <canvas id="christmasSnowCanvas" aria-hidden="true"></canvas>
 
-    <!-- AVISO DISCRETO EDIÇÃO ESPECIAL DE NATAL -->
-    <div class="christmas-theme-pill" id="christmasThemePill" role="status" aria-live="polite">
-        <i class="fas fa-snowflake" aria-hidden="true"></i>
-        <span>EDIÇÃO ESPECIAL DE NATAL &bull; AGENDA DEZEMBRO</span>
-        <button type="button" class="christmas-pill-close" id="christmasPillClose" aria-label="Fechar aviso de Natal">&times;</button>
+    <!-- POP-UP ESPECIAL DE NATAL -->
+    <div class="christmas-popup-overlay" id="christmasPopup" role="dialog" aria-modal="true" aria-labelledby="christmasPopupTitle" aria-hidden="false">
+        <div class="christmas-popup-backdrop" id="christmasPopupBackdrop"></div>
+        <div class="christmas-popup-card">
+            <button type="button" class="christmas-popup-close" id="christmasPillClose" aria-label="Fechar aviso de Natal">&times;</button>
+            <div class="christmas-popup-badge">
+                <i class="fas fa-snowflake" aria-hidden="true"></i>
+                <span>EDIÇÃO ESPECIAL DE NATAL</span>
+            </div>
+            <h2 class="christmas-popup-title" id="christmasPopupTitle">O Estúdio Entrou no Clima de Natal</h2>
+            <p class="christmas-popup-desc">
+                Preparamos uma atmosfera especial com neve cristalina e detalhes natalinos enquanto você navega pelo site. Explore nossa galeria, toque nas artes para ampliar e garanta sua vaga na agenda de Dezembro.
+            </p>
+            <div class="christmas-popup-actions">
+                <a href="#booking" class="christmas-popup-cta" id="christmasPopupCta">
+                    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                    <span>AGENDAR MINHA TATTOO</span>
+                </a>
+                <button type="button" class="christmas-popup-dismiss" id="christmasPopupDismiss">
+                    CONTINUAR NAVEGANDO
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- HEADER -->
