@@ -620,8 +620,9 @@ body.mobile-nav-open {
     background-size: cover;
     background-position: center right;
     z-index: 1;
-    filter: brightness(0.85) contrast(1.15);
-    will-change: transform, opacity;
+    will-change: transform;
+    backface-visibility: hidden;
+    contain: strict;
     transform: translate3d(0, 0, 0);
     transition: none;
 }

@@ -11,15 +11,17 @@ document.addEventListener('DOMContentLoaded', () => {
     let targetScrollY = window.scrollY;
     let currentScrollY = window.scrollY;
     let heroRafId = null;
+    let lastHeroTime = 0;
 
-    function lerp(start, end, factor) {
-        return start + (end - start) * factor;
-    }
+    function renderHeroFrame(now) {
+        if (!lastHeroTime) lastHeroTime = now;
+        const dt = Math.min((now - lastHeroTime) / 1000, 0.05);
+        lastHeroTime = now;
 
-    function renderHeroFrame() {
         targetScrollY = window.scrollY;
         const delta = targetScrollY - currentScrollY;
-        currentScrollY = Math.abs(delta) < 0.08 ? targetScrollY : lerp(currentScrollY, targetScrollY, 0.085);
+        const smoothFactor = 1 - Math.exp(-14 * dt);
+        currentScrollY = Math.abs(delta) < 0.15 ? targetScrollY : currentScrollY + delta * smoothFactor;
 
         if (header) {
             header.classList.toggle('scrolled', currentScrollY > 50);
@@ -59,22 +61,24 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
 
-        if (Math.abs(targetScrollY - currentScrollY) > 0.08) {
+        if (Math.abs(targetScrollY - currentScrollY) > 0.15) {
             heroRafId = requestAnimationFrame(renderHeroFrame);
         } else {
             heroRafId = null;
+            lastHeroTime = 0;
         }
     }
 
     function scheduleHeroFrame() {
         if (!heroRafId) {
+            lastHeroTime = 0;
             heroRafId = requestAnimationFrame(renderHeroFrame);
         }
     }
 
     window.addEventListener('scroll', scheduleHeroFrame, { passive: true });
     window.addEventListener('resize', scheduleHeroFrame, { passive: true });
-    renderHeroFrame();
+    renderHeroFrame(performance.now());
 
     // 2. Mobile menu toggle (with ARIA & Escape support)
     const mobileMenuToggle = document.getElementById('mobileMenuToggle');
